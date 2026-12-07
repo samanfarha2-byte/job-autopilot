@@ -1,0 +1,19 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/JobAutopilot.Domain/JobAutopilot.Domain.csproj" />
+    <Project Path="src/JobAutopilot.Application/JobAutopilot.Application.csproj" />
+    <Project Path="src/JobAutopilot.Infrastructure/JobAutopilot.Infrastructure.csproj" />
+    <Project Path="src/JobAutopilot.Api/JobAutopilot.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/JobAutopilot.Domain.Tests/JobAutopilot.Domain.Tests.csproj" />
+    <Project Path="tests/JobAutopilot.Application.Tests/JobAutopilot.Application.Tests.csproj" />
+    <Project Path="tests/JobAutopilot.Api.Tests/JobAutopilot.Api.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+    <File Path="README.md" />
+  </Folder>
+</Solution>
