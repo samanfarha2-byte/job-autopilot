@@ -1,5 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
+  <PropertyGroup>
+    <UserSecretsId>86e6b3ee-12d3-46e5-8ae3-3bbdde9f2c1e</UserSecretsId>
+  </PropertyGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\JobAutopilot.Application\JobAutopilot.Application.csproj" />
     <ProjectReference Include="..\JobAutopilot.Infrastructure\JobAutopilot.Infrastructure.csproj" />

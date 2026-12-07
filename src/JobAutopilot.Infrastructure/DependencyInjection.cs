@@ -6,6 +6,7 @@ using JobAutopilot.Infrastructure.Time;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 
 namespace JobAutopilot.Infrastructure;
 
@@ -25,9 +26,16 @@ public static class DependencyInjection
 
         services.AddOptions<ClaudeOptions>().Bind(configuration.GetSection(ClaudeOptions.SectionName));
 
-        // Zero-arg client: resolves ANTHROPIC_API_KEY, or the profile from `ant auth login`.
+        // Claude:ApiKey (user-secrets / environment) wins. Otherwise the zero-arg client resolves
+        // ANTHROPIC_API_KEY, or the profile from `ant auth login`.
         // Created lazily so the app (and tests that swap the analyzer) start without credentials.
-        services.AddSingleton(_ => new AnthropicClient());
+        services.AddSingleton(sp =>
+        {
+            var apiKey = sp.GetRequiredService<IOptions<ClaudeOptions>>().Value.ApiKey;
+            return string.IsNullOrWhiteSpace(apiKey)
+                ? new AnthropicClient()
+                : new AnthropicClient { ApiKey = apiKey };
+        });
         services.AddScoped<IMatchAnalyzer, ClaudeMatchAnalyzer>();
 
         return services;
